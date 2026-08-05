@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varritech - Shieldstral Self-Hosted</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1200px;
+            height: 1200px;
+            background: #0a0020;
+            font-family: 'Chakra Petch', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Freeform gradient blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #7b2cbf 0%, #3a0ca3 100%);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(225deg, #4361ee 0%, #4cc9f0 100%);
+            bottom: -50px;
+            left: -100px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(315deg, #f72585 0%, #7209b7 100%);
+            top: 50%;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 30px) scale(1.02); }
+        }
+
+        /* Scanlines overlay */
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15) 0px,
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Vignette */
+        .vignette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(10, 0, 32, 0.6) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Bauhaus shapes */
+        .bauhaus-shape {
+            position: absolute;
+            opacity: 0.12;
+            z-index: 3;
+        }
+
+        .shape-1 {
+            width: 120px;
+            height: 120px;
+            border: 8px solid #e0e0e0;
+            border-radius: 50%;
+            top: 80px;
+            left: 80px;
+        }
+
+        .shape-2 {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid #ffffff;
+            top: 200px;
+            right: 100px;
+            opacity: 0.08;
+        }
+
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            background: #ffffff;
+            transform: rotate(45deg);
+            bottom: 150px;
+            right: 200px;
+            opacity: 0.1;
+        }
+
+        .shape-4 {
+            width: 200px;
+            height: 200px;
+            border: 6px solid #b0fb5d;
+            top: 400px;
+            left: 100px;
+            opacity: 0.08;
+        }
+
+        .shape-5 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #b0fb5d 50%, transparent 50%);
+            bottom: 300px;
+            left: 200px;
+            opacity: 0.1;
+        }
+
+        /* Main content container */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 80px 60px;
+        }
+
+        /* Logo */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-image: url('varritech-logo.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: invert(1) brightness(2);
+        }
+
+        .brand-name {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* Hook - strikethrough + chartreuse pivot */
+        .hook-section {
+            margin-top: 40px;
+        }
+
+        .hook-old {
+            color: #94a3b8;
+            font-size: 42px;
+            font-weight: 400;
+            text-decoration: line-through;
+            text-decoration-thickness: 3px;
+            text-decoration-color: #ef4444;
+            margin-bottom: 12px;
+        }
+
+        .hook-new {
+            color: #b0fb5d;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            max-width: 900px;
+        }
+
+        /* Stat pills */
+        .stats-container {
+            display: flex;
+            gap: 24px;
+            margin-top: 50px;
+        }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 24px 32px;
+            min-width: 220px;
+        }
+
+        .stat-value {
+            color: #b0fb5d;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #e0e0e0;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        /* Glassmorphism diff card */
+        .diff-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            margin-top: 50px;
+            flex-grow: 1;
+        }
+
+        .diff-title {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .diff-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .diff-row:last-child {
+            border-bottom: none;
+        }
+
+        .diff-provider {
+            color: #94a3b8;
+            font-size: 18px;
+        }
+
+        .diff-cost-api {
+            color: #ef4444;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .diff-cost-us {
+            color: #b0fb5d;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .savings-badge {
+            background: #b0fb5d;
+            color: #0a0020;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-left: 12px;
+        }
+
+        /* CTA section */
+        .cta-section {
+            margin-top: auto;
+            text-align: center;
+        }
+
+        .cta-text {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .repo-url {
+            color: #4cc9f0;
+            font-size: 28px;
+            font-weight: 600;
+            background: rgba(76, 201, 240, 0.1);
+            padding: 16px 32px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .tagline {
+            color: #94a3b8;
+            font-size: 18px;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Overlays -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- Bauhaus shapes -->
+    <div class="bauhaus-shape shape-1"></div>
+    <div class="bauhaus-shape shape-2"></div>
+    <div class="bauhaus-shape shape-3"></div>
+    <div class="bauhaus-shape shape-4"></div>
+    <div class="bauhaus-shape shape-5"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo-container">
+            <div class="logo"></div>
+            <div class="brand-name">VARRITECH</div>
+        </div>
+
+        <!-- Hook -->
+        <div class="hook-section">
+            <div class="hook-old">Paying $15K/month for content moderation?</div>
+            <div class="hook-new">~~That's~~ <span style="color: #b0fb5d">Self-host Shieldstral for $800/mo</span></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-pill">
+                <div class="stat-value">3B</div>
+                <div class="stat-label">Parameters<br>Mistral open-weights</div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-value">93%</div>
+                <div class="stat-label">Cost reduction<br>vs API providers</div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-value">450</div>
+                <div class="stat-label">Req/sec<br>Single A10G GPU</div>
+            </div>
+        </div>
+
+        <!-- Diff card -->
+        <div class="diff-card">
+            <div class="diff-title">Monthly Cost @ 5M requests/day</div>
+            <div class="diff-row">
+                <span class="diff-provider">Perspective API</span>
+                <span class="diff-cost-api">$15,000</span>
+            </div>
+            <div class="diff-row">
+                <span class="diff-provider">Hive Moderation</span>
+                <span class="diff-cost-api">$25,000</span>
+            </div>
+            <div class="diff-row">
+                <span class="diff-provider">GPT-4o Pipeline</span>
+                <span class="diff-cost-api">$45,000</span>
+            </div>
+            <div class="diff-row" style="background: rgba(176, 251, 93, 0.1); margin: 16px -40px -16px; padding: 20px 40px; border-radius: 12px;">
+                <span class="diff-provider" style="color: #b0fb5d; font-weight: 600;">Shieldstral Self-Hosted</span>
+                <div style="display: flex; align-items: center;">
+                    <span class="diff-cost-us">$800</span>
+                    <span class="savings-badge">Save 93%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <div class="cta-text">FORK THE REPO → SHIP THIS WEEK</div>
+            <div class="repo-url">github.com/christian-varritech/shieldstral-selfhost</div>
+            <div class="tagline">Bold ideas wait for no one.</div>
+        </div>
+    </div>
+</body>
+</html>

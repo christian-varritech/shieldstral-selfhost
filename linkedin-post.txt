@@ -1,0 +1,42 @@
+Paying $15K/month for content moderation?
+
+That's the problem.
+
+Here's the solution:
+
+Self-host Mistral's Shieldstral 3B for $800/month.
+
+The math:
+
+Perspective API: $15,000/mo
+Hive Moderation: $25,000/mo
+GPT-4o Pipeline: $45,000/mo
+Shieldstral Self-Hosted: $800/mo
+
+That's 93% cost reduction.
+
+What you get:
+
+• 3B parameter open-weights model
+• Multimodal moderation (text + images)
+• 450 requests/second on single A10G GPU
+• Full control over your moderation logic
+• No vendor lock-in
+
+We built everything you need:
+
+→ Terraform configs for GKE/AWS
+→ Kubernetes manifests with vLLM
+→ Python inference server with batching
+→ Complete cost analysis
+→ Troubleshooting guide
+
+Fork the repo. Ship this week.
+
+github.com/christian-varritech/shieldstral-selfhost
+
+Your CFO will thank you.
+
+Bold ideas wait for no one.
+
+#AI #MachineLearning #ContentModeration #DevOps #Kubernetes #OpenSource #CostOptimization
